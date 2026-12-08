@@ -1,4 +1,4 @@
-.temporal-file-storage/
-/Entrega/
-/file-storage
-/file-storage.exe
+# Solo las instrucciones se versionan en el repositorio de descarga.
+*
+!/.gitignore
+!/README.md
