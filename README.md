@@ -11,7 +11,7 @@ File Storage analiza unidades y carpetas con el motor oficial de WinDirStat. Com
 
 ## Descargar y abrir
 
-El ZIP portátil de la **1.0.0** y su suma SHA-256 están en la [release oficial de GitHub](https://github.com/MarcoFragola/file-storage/releases/tag/v1.0.0) para las personas con acceso a este repositorio privado.
+El ZIP portátil de la **1.0.0** y su suma SHA-256 están en la [release oficial de GitHub](https://github.com/MarcoFragola/file-storage/releases/tag/v1.0.0).
 
 1. En **Assets**, descarga `File.Storage.para.Windows.x64.zip` y extrae todo el ZIP en una carpeta.
 2. Abre **File Storage.exe** con doble clic. Deja la carpeta `motor` junto al ejecutable.
@@ -28,6 +28,8 @@ Los cambios del código se incorporan al ejecutable al volver a compilar. Para a
 - **Mapa** representa cada elemento mediante un rectángulo proporcional a su tamaño. Pulsa una carpeta del mapa para bajar de nivel. La columna lateral resume el espacio por tipo de archivo.
 - **Buscar** filtra nombres y extensiones. Puedes elegir archivos o carpetas y establecer un tamaño mínimo. Las carpetas conocidas de Windows se muestran en el idioma de la interfaz y se pueden buscar en español o en inglés. Por ejemplo, **Descargas** encuentra la carpeta que Windows tiene configurada aunque su ruta contenga `Downloads`.
 - **Duplicados** busca grupos con el mismo tamaño y hash de contenido. Se ejecuta al pulsar su botón. Cada grupo muestra las rutas para revisarlas en el Explorador.
+
+La búsqueda de duplicados puede tardar varios minutos y rondar los diez en unidades con muchos archivos. El tiempo depende de la cantidad y el tamaño de los candidatos, porque File Storage comprueba su contenido. Puedes seguir usando el ordenador mientras trabaja en segundo plano. Deja abierta la pestaña de File Storage hasta que termine.
 
 **En disco** muestra la asignación física que informa WinDirStat para los elementos leídos. **Lógico** muestra la longitud de los archivos. El espacio ocupado de la unidad viene de Windows. Los enlaces físicos, los archivos comprimidos, los permisos y las reservas del sistema explican por qué pueden diferir. El tamaño de una carpeta incluye sus subcarpetas. `1 GiB` equivale a `1.024 MiB`.
 
