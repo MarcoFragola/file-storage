@@ -11,7 +11,7 @@ File Storage analiza unidades y carpetas con el motor oficial de WinDirStat. Exp
 
 ## Descargar y abrir
 
-El ZIP portátil de la **1.0.0** y su suma SHA-256 están en el borrador de [GitHub Releases](https://github.com/MarcoFragola/file-storage/releases). La descarga de prueba está disponible para el propietario del repositorio. La publicación está pendiente de la revisión del ejecutable y de una prueba de arranque en otro equipo.
+El ZIP portátil de la **1.0.0** y su suma SHA-256 están en el borrador de [GitHub Releases](https://github.com/MarcoFragola/file-storage/releases). La descarga de prueba está disponible para el propietario del repositorio. Antes de publicar queda probar el arranque en un segundo equipo con Windows.
 
 1. Extrae todo el ZIP en una carpeta.
 2. Abre **File Storage.exe** con doble clic. Deja la carpeta `motor` junto al ejecutable.
@@ -75,6 +75,6 @@ El código de File Storage usa la [licencia MIT](LICENSE). WinDirStat 2.9.3 se e
 
 Se comprobaron el ZIP y su suma SHA-256, el icono del ejecutable y la firma de WinDirStat. El servidor de prueba se verificó en Chrome con informes generados por WinDirStat. Las pruebas cubrieron el selector de carpeta, el mapa, la búsqueda, los duplicados, la comparación de diagnósticos, la pantalla de espera y el cierre. La comparación también se comprobó con dos diagnósticos de unidad de gran tamaño.
 
-El ejecutable abrió en un equipo con Windows 11 y el Control inteligente de aplicaciones activo. Se probó el arranque con una copia marcada como descarga de Internet y también se comprobó el cierre. La prueba en el otro equipo está pendiente.
+El ejecutable del ZIP arrancó en Windows 11 con el Control inteligente de aplicaciones activo y con la marca de procedencia de Internet. Se comprobó que la interfaz local respondía, que WinDirStat completaba el diagnóstico de una carpeta de prueba y que el proceso terminaba al solicitar el cierre.
 
-El motor oficial de WinDirStat tiene una firma de editor válida. Microsoft Security Intelligence está revisando `File Storage.exe`. El 8 de diciembre de 2026, el análisis inicial figuraba sin detecciones y el dictamen final seguía pendiente. La certificación de Microsoft Store se tramitaría en un envío independiente.
+El 8 de diciembre de 2026, Microsoft Security Intelligence concluyó el análisis de `File Storage.exe` con el dictamen **Not malware**. Microsoft confirmó que el bloqueo de Smart App Control era incorrecto y que lo corrigió para el ejecutable enviado.
