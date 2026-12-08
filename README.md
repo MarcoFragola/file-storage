@@ -4,16 +4,16 @@
 
 <h1 align="center">File Storage</h1>
 
-<p align="center"><strong>Encuentra qué ocupa espacio y qué ha cambiado en tu PC.</strong></p>
-<p align="center">Windows x64 · Análisis local · Código abierto</p>
+<p align="center"><strong>Analiza el espacio de tu sistema.</strong></p>
+<p align="center">Windows x64 · Análisis local</p>
 
-File Storage analiza unidades y carpetas con el motor oficial de WinDirStat. Explora los resultados desde el navegador y compara dos diagnósticos para seguir un aumento o una reducción de espacio hasta el archivo que cambió.
+File Storage analiza unidades y carpetas con el motor oficial de WinDirStat. Compara dos diagnósticos y sigue el **+** en verde o el **−** en rojo por las carpetas hasta encontrar el archivo que explica el cambio de espacio.
 
 ## Descargar y abrir
 
-El ZIP portátil de la **1.0.0** y su suma SHA-256 están en el borrador de [GitHub Releases](https://github.com/MarcoFragola/file-storage/releases). La descarga de prueba está disponible para el propietario del repositorio. Antes de publicar queda probar el arranque en un segundo equipo con Windows.
+El ZIP portátil de la **1.0.0** y su suma SHA-256 están en el borrador de [GitHub Releases](https://github.com/MarcoFragola/file-storage/releases) para la revisión privada. La descarga pública queda pendiente de la aprobación de la entrega y de la prueba de arranque en el otro portátil con la protección activa.
 
-1. Extrae todo el ZIP en una carpeta.
+1. En **Assets**, descarga `File.Storage.para.Windows.x64.zip` y extrae todo el ZIP en una carpeta.
 2. Abre **File Storage.exe** con doble clic. Deja la carpeta `motor` junto al ejecutable.
 3. Pulsa **Diagnosticar**. La unidad de Windows viene seleccionada. **Otra carpeta** abre un cuadro sobre File Storage. Puedes elegir una de las ubicaciones de Windows, recorrer sus carpetas o pegar una ruta local.
 4. Antes de cerrar la pestaña, pulsa **Cerrar** (**Quit** en inglés) para salir al instante. Si cierras la última pestaña, File Storage da tres segundos de margen para una recarga. Después cancela el análisis activo y termina el ejecutable.
