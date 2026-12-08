@@ -11,7 +11,7 @@ File Storage analiza unidades y carpetas con el motor oficial de WinDirStat. Com
 
 ## Descargar y abrir
 
-El ZIP portátil de la **1.0.0** y su suma SHA-256 están en el borrador de [GitHub Releases](https://github.com/MarcoFragola/file-storage/releases) para la revisión privada. La descarga pública queda pendiente de la aprobación de la entrega y de la prueba de arranque en el otro portátil con la protección activa.
+El ZIP portátil de la **1.0.0** y su suma SHA-256 están en la [release oficial de GitHub](https://github.com/MarcoFragola/file-storage/releases/tag/v1.0.0) para las personas con acceso a este repositorio privado.
 
 1. En **Assets**, descarga `File.Storage.para.Windows.x64.zip` y extrae todo el ZIP en una carpeta.
 2. Abre **File Storage.exe** con doble clic. Deja la carpeta `motor` junto al ejecutable.
@@ -76,5 +76,7 @@ El código de File Storage usa la [licencia MIT](LICENSE). WinDirStat 2.9.3 se e
 Se comprobaron el ZIP y su suma SHA-256, el icono del ejecutable y la firma de WinDirStat. El servidor de prueba se verificó en Chrome con informes generados por WinDirStat. Las pruebas cubrieron el selector de carpeta, el mapa, la búsqueda, los duplicados, la comparación de diagnósticos, la pantalla de espera y el cierre. La comparación también se comprobó con dos diagnósticos de unidad de gran tamaño.
 
 El ejecutable del ZIP arrancó en Windows 11 con el Control inteligente de aplicaciones activo y con la marca de procedencia de Internet. Se comprobó que la interfaz local respondía, que WinDirStat completaba el diagnóstico de una carpeta de prueba y que el proceso terminaba al solicitar el cierre.
+
+En un segundo ordenador con Windows se verificó la apertura de la 1.0.0 tras extraer el ZIP y ejecutar `File Storage.exe`.
 
 El 8 de diciembre de 2026, Microsoft Security Intelligence concluyó el análisis de `File Storage.exe` con el dictamen **Not malware**. Microsoft confirmó que el bloqueo de Smart App Control era incorrecto y que lo corrigió para el ejecutable enviado.
