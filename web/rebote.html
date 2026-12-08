@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebote de Storage</title>
+  <style>
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: min(166px, 42vw, 82vh);
+      height: auto;
+      color: #49e8ff;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    text {
+      fill: currentColor;
+      font: 800 17px system-ui, sans-serif;
+      letter-spacing: 1.8px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <svg id="storage" viewBox="0 0 124 102" role="img" aria-labelledby="name">
+    <title id="name">Storage</title>
+    <path d="M22 27a8 8 0 0 1 8-8h20l8 8h36a8 8 0 0 1 8 8v29a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8z"
+      fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 38h80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <text x="62" y="95" text-anchor="middle">STORAGE</text>
+  </svg>
+  <script>
+    "use strict";
+
+    const mark = document.getElementById("storage");
+    const canvas = document.getElementById("sparks");
+    const drawing = canvas.getContext("2d");
+    const palette = ["#49e8ff", "#ff52bb", "#b3ff4f", "#ffdd54", "#a784ff", "#ff7959", "#63ffd0"];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const position = { x: 24, y: 29, dx: 92, dy: 66 };
+    let limitX = 0;
+    let limitY = 0;
+    let color = 0;
+    let frame = 0;
+    let previousTime = null;
+    let paused = false;
+    let aimed = false;
+    let width = 0;
+    let height = 0;
+    let lastSpark = -Infinity;
+    let sparks = [];
+
+    function show() {
+      mark.style.transform = `translate(${position.x}px, ${position.y}px)`;
+    }
+
+    function changeColor() {
+      const next = Math.floor(Math.random() * (palette.length - 1));
+      color = next >= color ? next + 1 : next;
+      mark.style.color = palette[color];
+    }
+
+    function advance(coordinate, velocity, limit, seconds) {
+      if (limit === 0) return { coordinate: 0, velocity, hit: false };
+      const leg = Math.abs(velocity);
+      const travelled = velocity > 0 ? coordinate : 2 * limit - coordinate;
+      const destination = travelled + leg * seconds;
+      const reflected = destination % (2 * limit);
+      return {
+        coordinate: reflected <= limit ? reflected : 2 * limit - reflected,
+        velocity: reflected < limit ? leg : -leg,
+        hit: Math.floor(destination / limit) > Math.floor(travelled / limit)
+      };
+    }
+
+    function resize() {
+      const box = mark.getBoundingClientRect();
+      const viewport = document.documentElement;
+      width = viewport.clientWidth;
+      height = viewport.clientHeight;
+      const ratio = Math.min(2, devicePixelRatio);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      drawing.setTransform(ratio, 0, 0, ratio, 0, 0);
+      sparks = [];
+      limitX = Math.max(0, width - box.width);
+      limitY = Math.max(0, height - box.height);
+      if (!aimed && limitX > 24 && limitY > 24) {
+        aimed = true;
+        const right = Math.random() > 0.5;
+        const bottom = Math.random() > 0.5;
+        const x = Math.min(limitX * 0.27, 194);
+        const y = Math.min(limitY * 0.46, 135);
+        const speed = 138 / Math.hypot(x, y);
+        position.x = right ? limitX - x : x;
+        position.y = bottom ? limitY - y : y;
+        position.dx = (right ? x : -x) * speed;
+        position.dy = (bottom ? y : -y) * speed;
+      }
+      position.x = Math.min(position.x, limitX);
+      position.y = Math.min(position.y, limitY);
+      if ((position.x === limitX && position.dx > 0) || (position.x === 0 && position.dx < 0)) position.dx *= -1;
+      if ((position.y === limitY && position.dy > 0) || (position.y === 0 && position.dy < 0)) position.dy *= -1;
+      show();
+    }
+
+    function cornerSpark(x, y, time) {
+      if (limitX < 20 || limitY < 20 || time - lastSpark < 150) return;
+      const atX = Math.min(x.coordinate, limitX - x.coordinate) < 6;
+      const atY = Math.min(y.coordinate, limitY - y.coordinate) < 6;
+      if (!((x.hit && atY) || (y.hit && atX))) return;
+      lastSpark = time;
+      const right = x.coordinate > limitX / 2;
+      const bottom = y.coordinate > limitY / 2;
+      for (let index = 0; index < 17; index++) {
+        const angle = 0.16 + Math.random() * 1.25;
+        const speed = 55 + Math.random() * 125;
+        const life = 0.3 + Math.random() * 0.27;
+        sparks.push({
+          x: right ? width - 3 : 3, y: bottom ? height - 3 : 3,
+          dx: Math.cos(angle) * speed * (right ? -1 : 1),
+          dy: Math.sin(angle) * speed * (bottom ? -1 : 1),
+          life, duration: life, color: index % 4 === 0 ? "#fff" : palette[color]
+        });
+      }
+    }
+
+    function drawSparks(seconds) {
+      drawing.clearRect(0, 0, width, height);
+      sparks = sparks.filter((spark) => {
+        spark.life -= seconds;
+        if (spark.life <= 0) return false;
+        spark.x += spark.dx * seconds;
+        spark.y += spark.dy * seconds;
+        drawing.globalAlpha = spark.life / spark.duration;
+        drawing.strokeStyle = spark.color;
+        drawing.lineWidth = 2;
+        drawing.beginPath();
+        drawing.moveTo(spark.x, spark.y);
+        drawing.lineTo(spark.x - spark.dx * 0.041, spark.y - spark.dy * 0.041);
+        drawing.stroke();
+        return true;
+      });
+      drawing.globalAlpha = 1;
+    }
+
+    function tick(time) {
+      const seconds = previousTime === null ? 0 : Math.min(0.05, (time - previousTime) / 1000);
+      previousTime = time;
+      const x = advance(position.x, position.dx, limitX, seconds);
+      const y = advance(position.y, position.dy, limitY, seconds);
+      position.x = x.coordinate;
+      position.y = y.coordinate;
+      position.dx = x.velocity;
+      position.dy = y.velocity;
+      if (x.hit || y.hit) {
+        changeColor();
+        cornerSpark(x, y, time);
+      }
+      if (sparks.length > 0) drawSparks(seconds);
+      show();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function updateMotion() {
+      if (!paused && !reduced.matches && !document.hidden) {
+        if (!frame) frame = requestAnimationFrame(tick);
+      } else if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        previousTime = null;
+      }
+    }
+
+    window.addEventListener("resize", resize);
+    new ResizeObserver(resize).observe(mark);
+    document.addEventListener("visibilitychange", updateMotion);
+    reduced.addEventListener("change", updateMotion);
+    window.addEventListener("message", (event) => {
+      if (window.parent === window || event.source !== window.parent || event.data?.type !== "storage-motion") return;
+      paused = event.data.paused === true;
+      updateMotion();
+    });
+    resize();
+    updateMotion();
+  </script>
+</body>
+</html>
